@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "author": "Advanced Smart Railway Crossing Controller",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-servo", "id": "westServo", "top": -170, "left": -240, "attrs": {} },
+    { "type": "wokwi-servo", "id": "eastServo", "top": -170, "left": 180, "attrs": {} },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic",
+      "top": -300,
+      "left": 0,
+      "attrs": { "distance": "400" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": 284.8,
+      "left": 63.2,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "warningLED",
+      "top": 100,
+      "left": -260,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "roadLED",
+      "top": 150,
+      "left": -260,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "heartbeatLED",
+      "top": 200,
+      "left": -260,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rw",
+      "top": 100,
+      "left": -150,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rr",
+      "top": 150,
+      "left": -150,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rh",
+      "top": 200,
+      "left": -150,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": 280,
+      "left": -220,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "eastEntry",
+      "top": -30,
+      "left": 420,
+      "attrs": { "color": "green", "label": "EAST ENTRY" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "westExit",
+      "top": 30,
+      "left": 420,
+      "attrs": { "color": "green", "label": "WEST EXIT" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "westEntry",
+      "top": 90,
+      "left": 420,
+      "attrs": { "color": "blue", "label": "WEST ENTRY" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "eastExit",
+      "top": 150,
+      "left": 420,
+      "attrs": { "color": "blue", "label": "EAST EXIT" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "emergency",
+      "top": 210,
+      "left": 420,
+      "attrs": { "color": "red", "label": "EMERGENCY" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "reset",
+      "top": 270,
+      "left": 420,
+      "attrs": { "color": "yellow", "label": "RESET" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "echoR1",
+      "top": -230,
+      "left": 120,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "echoR2",
+      "top": -190,
+      "left": 120,
+      "attrs": { "value": "2000" }
+    }
+  ],
+  "connections": [
+    [ "esp:D18", "westServo:PWM", "orange", [] ],
+    [ "esp:VIN", "westServo:V+", "red", [] ],
+    [ "esp:GND.1", "westServo:GND", "black", [] ],
+    [ "esp:D19", "eastServo:PWM", "orange", [] ],
+    [ "esp:VIN", "eastServo:V+", "red", [] ],
+    [ "esp:GND.1", "eastServo:GND", "black", [] ],
+    [ "esp:5V", "ultrasonic:VCC", "red", [] ],
+    [ "esp:D5", "ultrasonic:TRIG", "green", [] ],
+    [ "ultrasonic:ECHO", "echoR1:1", "blue", [] ],
+    [ "echoR1:2", "esp:D34", "blue", [] ],
+    [ "echoR1:2", "echoR2:1", "blue", [] ],
+    [ "echoR2:2", "esp:GND.1", "black", [] ],
+    [ "esp:GND.1", "ultrasonic:GND", "black", [] ],
+    [ "esp:D21", "lcd:SDA", "green", [] ],
+    [ "esp:D22", "lcd:SCL", "blue", [] ],
+    [ "esp:5V", "lcd:VCC", "red", [] ],
+    [ "esp:GND.1", "lcd:GND", "black", [] ],
+    [ "esp:D25", "rw:1", "red", [] ],
+    [ "rw:2", "warningLED:A", "red", [] ],
+    [ "warningLED:C", "esp:GND.1", "black", [] ],
+    [ "esp:D26", "rr:1", "green", [] ],
+    [ "rr:2", "roadLED:A", "green", [] ],
+    [ "roadLED:C", "esp:GND.1", "black", [] ],
+    [ "esp:D23", "rh:1", "blue", [] ],
+    [ "rh:2", "heartbeatLED:A", "blue", [] ],
+    [ "heartbeatLED:C", "esp:GND.1", "black", [] ],
+    [ "esp:D27", "buzzer:1", "purple", [] ],
+    [ "esp:GND.1", "buzzer:2", "black", [] ],
+    [ "esp:D13", "eastEntry:1.l", "green", [] ],
+    [ "esp:GND.1", "eastEntry:2.l", "black", [] ],
+    [ "esp:D14", "westExit:1.l", "green", [] ],
+    [ "esp:GND.1", "westExit:2.l", "black", [] ],
+    [ "esp:RX2", "westEntry:1.l", "blue", [] ],
+    [ "esp:GND.1", "westEntry:2.l", "black", [] ],
+    [ "esp:TX2", "eastExit:1.l", "blue", [] ],
+    [ "esp:GND.1", "eastExit:2.l", "black", [] ],
+    [ "esp:D32", "emergency:1.l", "red", [] ],
+    [ "esp:GND.1", "emergency:2.l", "black", [] ],
+    [ "esp:D33", "reset:1.l", "orange", [] ],
+    [ "esp:GND.1", "reset:2.l", "black", [] ]
+  ],
+  "dependencies": {}
+}

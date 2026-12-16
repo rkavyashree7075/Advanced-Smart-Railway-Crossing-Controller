@@ -4,8 +4,6 @@ An automated railway crossing built with an ESP32 and simulated in Wokwi. It tra
 
 Course case study for 23CSE102 Computer Hardware Essentials, B.Tech CSE.
 
-![Circuit in Wokwi](images/circuit.png)
-
 ## Features
 
 - Separate train counts for each direction
